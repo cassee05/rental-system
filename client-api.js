@@ -3,9 +3,11 @@
    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
    <script src="client-api.js"></script>
    The anon key is safe to ship: row level security does the protecting. Never ship the service role key. */
-const SB_URL = "https://YOUR-PROJECT.supabase.co";
-const SB_ANON = "YOUR-ANON-KEY";
-const sb = supabase.createClient(SB_URL, SB_ANON);
+const SB_URL = "https://ptiyivnwlojhpmrfvdtp.supabase.co";
+const SB_ANON = "sb_publishable_jJKrZuaKND0oWL-Z0vN-vg_six-ojAL";
+const sb = supabase.createClient(SB_URL, SB_ANON, {
+  db: { schema: "rentals" },
+});
 
 const ok = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
 
