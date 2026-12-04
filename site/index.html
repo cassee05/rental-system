@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rental Booking System</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1422">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=Fraunces:wght@600;800&family=Nunito:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1422;--sf:#121f33;--ink:#e8eef7;--mut:#9fb0c8;--ln:#22344f;--ac:#f5a524;--aci:#10242e;--r:16px;--fh:"Bricolage Grotesque",Figtree,system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--ok:#12805c;--bad:#b3261e;--warn:#9a6700;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151716;--sf:#1e2120;--ink:#eaf3f6;--mut:#9bb2bc;--ln:#26404b;--ok:#4ed3a2;--bad:#ff8a80;--warn:#f0c14b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151716;--sf:#1e2120;--ink:#eaf3f6;--mut:#9bb2bc;--ln:#26404b;--ok:#4ed3a2;--bad:#ff8a80;--warn:#f0c14b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);min-height:100%}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--fb)}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;margin:0}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:10px;flex-wrap:wrap}
+.logo{font:800 22px var(--fh)}
+nav{display:flex;gap:16px;align-items:center}nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:var(--ink)}
+.hero{padding:30px 0 24px}.hero h1{font-size:clamp(34px,7vw,64px);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.hero p{color:var(--mut);max-width:48ch;font-size:18px;margin:14px 0 24px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;max-width:640px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1;min-width:130px}
+label.c{flex-direction:row;align-items:center;gap:8px;font-weight:500}label.c input{width:auto}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;width:100%}
+input[type=color]{padding:2px;height:40px}
+:is(input,select,textarea,button,a):focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.note{color:var(--mut);font-size:14px;margin-top:8px}.note.e{color:var(--bad)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.tab{border:1px solid var(--ln);background:transparent;color:var(--ink);padding:6px 14px;border-radius:99px;font:500 14px var(--fb);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.th{height:96px;display:flex;align-items:flex-end;padding:14px;font:800 26px var(--fh);color:#10242e}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}.cb h3{font-size:20px}.cb p{margin:0;color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.pr b{font:700 22px var(--fh)}.pr span{color:var(--mut);font-size:13px}
+.lf{font-size:13px;font-weight:600;color:var(--ok)}.lf.o{color:var(--bad)}
+.btn{background:var(--ac);color:var(--aci);border:0;border-radius:10px;padding:10px 16px;font:600 15px var(--fb);cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.g{background:transparent;color:var(--ink);border:1px solid var(--ln)}.btn.s{padding:6px 11px;font-size:13px}.btn.d{background:transparent;color:var(--bad);border:1px solid var(--ln)}
+section{padding:34px 0 6px}section>h2{font-size:30px;margin-bottom:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.bk{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.bk small{color:var(--mut);display:block}.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.acts select{width:auto;padding:5px 8px;font-size:13px}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid currentColor;margin-left:6px}
+.pending{color:var(--warn)}.confirmed{color:var(--ok)}.returned{color:var(--mut)}.cancelled{color:var(--bad)}
+.empty{color:var(--mut);background:var(--sf);border:1px dashed var(--ln);border-radius:14px;padding:20px}
+.calh{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.calh select{width:auto}.calh b{min-width:150px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px}
+.cal div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:4px 6px;min-height:50px;font-size:12px;color:var(--mut)}
+.cal .hd{border:0;background:none;min-height:0;text-align:center;font-weight:600}.cal .z{background:none;border:0}
+.cal b{display:block;font-size:15px;color:var(--ok)}.cal .f b{color:var(--bad)}.cal .p{opacity:.45}
+dialog{border:1px solid var(--ln);border-radius:18px;background:var(--sf);color:var(--ink);padding:0;width:min(480px,calc(100vw - 24px));max-height:92vh}
+dialog::backdrop{background:rgba(5,15,20,.55)}
+.dl{padding:20px;display:flex;flex-direction:column;gap:12px}.dl h2{font-size:25px}
+.two{display:flex;gap:12px;flex-wrap:wrap}
+.tot{border-top:1px solid var(--ln);padding-top:10px;font-size:14px;color:var(--mut)}.tot div{display:flex;justify-content:space-between}.tot .big{color:var(--ink);font:800 24px var(--fh);margin-top:4px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:0}
+.ft{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.st{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--ln);padding-bottom:10px}
+.ir{display:grid;grid-template-columns:1.4fr 1fr .8fr .6fr auto;gap:6px;align-items:center}.ir input{padding:7px 8px;font-size:14px}
+.ir.h{font-size:12px;color:var(--mut);font-weight:600}
+@media(max-width:560px){.ir{grid-template-columns:1fr 1fr}.ir.h{display:none}}
+textarea{min-height:110px;font:13px/1.4 ui-monospace,monospace}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;font-weight:500;max-width:90vw;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--mut);font-size:14px;padding:30px 0}
+body{background:radial-gradient(900px 420px at 88% -90px,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin:0 -20px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.logo{font-size:21px;letter-spacing:-.02em}
+nav{gap:4px}nav a{padding:6px 12px;border-radius:99px}nav a:hover{background:var(--ln)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:42px 0 28px}
+.hero h1{font-size:clamp(38px,6.4vw,70px);letter-spacing:-.035em;max-width:11ch}
+.hero p{margin:16px 0 18px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stats span{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:4px 13px;font-size:13px;font-weight:600;color:var(--mut)}
+.bar{max-width:none;padding:22px;gap:14px;border-top:4px solid var(--ac);box-shadow:0 22px 44px -26px rgba(16,36,46,.5)}
+.bar::before{content:"Check availability";flex-basis:100%;font:700 22px var(--fh)}
+.bar input{padding:12px;font-size:16px}.bar .note{flex-basis:100%;margin:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:26px}nav a{display:none}}
+.btn{box-shadow:0 1px 0 rgba(0,0,0,.1);transition:transform .12s,filter .12s}.btn:hover:not(:disabled){filter:brightness(1.1)}.btn:active:not(:disabled){transform:translateY(1px)}
+.tab{padding:7px 16px}.tab:hover{border-color:var(--ink)}
+section>h2{font-size:32px;letter-spacing:-.02em}
+.card{transition:transform .16s,box-shadow .16s}.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(16,36,46,.5)}
+.th{position:relative;height:124px;align-items:center;justify-content:center;padding:0;overflow:hidden}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 60%)}
+.ico{position:relative;z-index:1;font-size:56px;line-height:1}
+.chip{position:absolute;z-index:1;top:10px;left:10px;font:600 12px var(--fb);background:rgba(255,255,255,.78);color:#10242e;border-radius:99px;padding:2px 11px}
+.cb{padding:18px}.cb h3{font-size:21px;letter-spacing:-.01em}
+.pr b{font-size:24px}.mt{height:5px;width:130px;border-radius:9px;background:var(--ln);margin-top:6px;overflow:hidden}.mt i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.bk{border-left:4px solid var(--ln);padding:15px 18px}.bk:has(.pending){border-left-color:var(--warn)}.bk:has(.confirmed){border-left-color:var(--ok)}.bk:has(.cancelled){border-left-color:var(--bad)}
+.cal{max-width:620px}.cal div:not(.hd):not(.z){background:color-mix(in srgb,var(--ok) 13%,var(--sf));min-height:56px}.cal div.f:not(.hd):not(.z){background:color-mix(in srgb,var(--bad) 15%,var(--sf))}
+dialog[open]{animation:pop .18s ease-out;box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dl{padding:24px;gap:14px}.dl h2{padding-bottom:12px;border-bottom:1px solid var(--ln)}
+.ft{position:sticky;bottom:0;background:var(--sf);padding-top:10px}
+.tot{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:14px}
+footer{text-align:center;border-top:1px solid var(--ln);margin-top:36px}
+.view{display:none}.view.on{display:block}
+nav{display:flex;gap:6px;padding:10px 0 0;flex-wrap:wrap}nav a{display:inline-flex;align-items:center;padding:8px 16px;font-weight:600;font-size:15px}nav a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){nav{position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-around;gap:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln)}nav a{display:inline-flex;flex:1;justify-content:center;padding:10px 4px;font-size:13px}body{padding-bottom:72px}}
+.tool{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:4px}.tool #gs,.tool #q{max-width:260px}.tool select{width:auto}.tool label.c{flex:0 0 auto;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}.k{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px}.k span{font-size:13px;color:var(--mut);font-weight:600}.k b{display:block;font:800 30px var(--fh);margin-top:4px}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.dg h3{font-size:19px;margin:0 0 10px}.dg .list{gap:8px}
+.rv{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}.rv span{width:120px}.rv .mt{flex:1;width:auto;margin:0}.rv b{min-width:76px;text-align:right}
+#xt{display:flex;flex-direction:column;gap:8px}#xt:empty{display:none}
+.acct{display:flex;gap:8px;align-items:center}.who{font-size:13px;font-weight:600;color:var(--mut)}@media(max-width:560px){.who{display:none}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.step{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}.step b{display:flex;width:32px;height:32px;border-radius:50%;background:var(--ac);color:var(--aci);align-items:center;justify-content:center;margin-bottom:8px}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 16px}summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mut)}.star{color:#f5a623}
+::selection{background:var(--ac);color:var(--aci)}
+.card,.bk,.step,.k,.bar,details,.empty,.tot{border-radius:var(--r)}
+dialog{border-radius:calc(var(--r)*1.2)}
+.btn,input,select,textarea{border-radius:calc(var(--r)*.6)}
+.cal div:not(.hd):not(.z){border-radius:calc(var(--r)*.4)}
+html.sq .tab,html.sq .badge,html.sq .chip,html.sq .stats span,html.sq nav a,html.sq nav{border-radius:6px}
+html.cmp section{padding:22px 0 4px}html.cmp .hero{padding:24px 0 14px}html.cmp .grid{gap:10px}html.cmp .cb{padding:12px}html.cmp .bk{padding:10px 14px}
+html.lst .grid{grid-template-columns:1fr}html.lst .card{flex-direction:row}html.lst .th{width:160px;height:auto;min-height:130px;flex:0 0 160px}
+html.hp body{background:var(--bg)}
+html.hb .hero{background:var(--ac);color:var(--aci);border-radius:calc(var(--r)*1.6);padding:38px 30px;margin-top:14px}html.hb .hero p{color:inherit;opacity:.88}html.hb .stats span{background:rgba(255,255,255,.2);border-color:transparent;color:inherit}html.hb .bar{color:var(--ink)}
+.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 88%,#fff),var(--ac))}
+@media(min-width:761px){nav{display:inline-flex;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:4px;gap:2px;margin-top:10px}}
+#ann{background:var(--ac);color:var(--aci);text-align:center;padding:9px 14px;font-weight:600;font-size:14px;margin:0 -20px}
+.sws{display:flex;gap:8px;flex-wrap:wrap}.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px 6px 8px;font:600 14px var(--fb);cursor:pointer}.sw i{width:20px;height:20px;border-radius:50%;background:var(--c)}.sw.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+#set{width:min(640px,calc(100vw - 24px))}.st{flex-wrap:wrap}
+.sw i{box-shadow:inset 0 0 0 1px rgba(128,128,128,.45)}
+/* ---- design pass: spacing, depth, icons, live ---- */
+:root{--sh:0 1px 2px rgba(0,0,0,.1),0 10px 28px -14px rgba(0,0,0,.45)}
+body{line-height:1.6;-webkit-font-smoothing:antialiased}
+header{padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px}
+.btn{min-height:44px;padding:11px 22px;font-size:15px;letter-spacing:.01em;box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.s{min-height:38px;padding:8px 16px;font-size:13px}
+.btn.g,.btn.d{box-shadow:none}
+.acts{gap:10px}
+input,select,textarea{min-height:46px;padding:11px 14px}
+textarea{min-height:110px}
+label{gap:8px}
+.two{gap:16px}
+.tabs{gap:10px;margin:30px 0 20px}.tab{padding:9px 18px}
+nav a{padding:10px 18px;gap:8px;align-items:center}nav a svg{width:18px;height:18px;flex:none}
+section{padding:52px 0 8px}
+section>h2{font-size:34px;margin-bottom:24px}
+section>h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--ac);margin-top:12px}
+.grid{gap:24px}
+.card{box-shadow:var(--sh)}
+.th{height:150px}.ico{font-size:64px}
+.cb{padding:22px;gap:8px}.cb h3{font-size:22px}
+.row{flex-direction:column;align-items:stretch;gap:16px;padding-top:18px}.row .btn{width:100%}
+.lf{margin-top:6px}.mt{width:100%;margin-top:8px}
+.list{gap:14px}.bk{padding:18px 22px;gap:16px}
+.kpis{gap:16px}.k{padding:20px}
+.dl{padding:28px;gap:16px}.ft{gap:12px;padding-top:14px}
+.hero{position:relative;padding:56px 0 40px;gap:48px}.hero>*{position:relative}
+.hero::before{content:"";position:absolute;inset:0 -20px;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.bar{padding:28px;gap:18px;box-shadow:var(--sh)}
+.stats{gap:10px}.stats span{padding:6px 14px}
+details{padding:16px 20px}.step{padding:24px}.empty{padding:26px}.cal{gap:6px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:6px}
+.trust div{display:flex;gap:14px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:18px 20px}
+.trust svg{width:28px;height:28px;color:var(--ac);flex:none}.trust b{display:block;font-size:15px}.trust span{color:var(--mut);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:99px;padding:4px 11px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+.live.off{color:var(--mut);border-color:var(--ln);background:none}.live.off i{background:var(--mut);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.view.on{animation:vin .35s ease both}@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+footer{text-align:left;padding:48px 0 30px;margin-top:60px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:32px}
+.fgrid h4{margin:0 0 12px;font:700 15px var(--fh);color:var(--ink)}
+.fgrid a{display:block;color:var(--mut);text-decoration:none;padding:5px 0}.fgrid a:hover{color:var(--ink)}
+.fgrid p{margin:6px 0;color:var(--mut)}.flogo{font:800 20px var(--fh);color:var(--ink)}
+.fcopy{margin-top:30px;padding-top:20px;border-top:1px solid var(--ln);font-size:13px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}nav a{flex-direction:column;gap:4px;font-size:11.5px;padding:8px 2px}nav a svg{width:22px;height:22px}.hero{padding:30px 0 24px;gap:24px}section{padding:38px 0 6px}.bar{padding:22px}}
+@media(max-width:560px){header{flex-wrap:nowrap}.live{padding:5px 9px}.live b{display:none}.logo{font-size:19px}nav a{border-radius:14px}.acct{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<div id="ann" style="display:none"></div>
+<header><div class="logo" id="logo"></div><div class="acct"><span class="live" id="live" title="Updates appear instantly"><i></i><b id="lt">Live</b></span><span class="who" id="who"></span><button class="btn g s" id="open-set">Settings</button><button class="btn s" id="auth-btn">Log in</button></div></header>
+<nav id="nv" aria-label="Sections"><a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Book</span></a><a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Calendar</span></a><a href="#bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Bookings</span></a><a href="#dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Dashboard</span></a><a href="#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Account</span></a></nav>
+<div id="pv" class="empty" style="display:none;margin-top:10px">Preview mode: bookings made here are saved only on this device. To book against the owner's live data, open the shared link while signed in to Claude.</div>
+<div class="view on" id="v-book"><div class="hero"><div><h1 id="head"></h1><p id="sub"></p><div class="stats" id="stats"></div></div>
+<div class="bar"><label>Pick-up<input type="date" id="from"></label><label>Return<input type="date" id="to"></label><div class="note" id="rn"></div></div></div>
+<div class="trust"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><p style="margin:0"><b>Instant booking</b><span>Live availability, no waiting</span></p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><p style="margin:0"><b>Secure deposits</b><span>Clear receipts for every payment</span></p></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18m-11 5 2 2 4-4"/></svg><p style="margin:0"><b>Easy changes</b><span>Cancel before pick-up</span></p></div></div>
+<section id="gear" style="padding-top:0"><div class="tool" style="margin-top:22px"><input id="gs" placeholder="Search gear" aria-label="Search gear"><select id="gsort" aria-label="Sort"><option value="n">Sort: name</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option></select><label class="c"><input type="checkbox" id="gav"> Available only</label></div><div class="tabs" id="tabs" role="group" aria-label="Category"></div><div class="grid" id="grid"></div></section>
+<section id="how"><h2>How it works</h2><div class="steps" id="steps"></div></section><section id="revs" style="display:none"><h2>What customers say</h2><div class="steps" id="rvl"></div></section><section id="faqs"><h2>FAQ</h2><div class="list" id="faql"></div></section></div>
+<section class="view" id="v-calendar"><h2>Availability calendar</h2><div class="calh"><select id="ci" aria-label="Item"></select><button class="btn g s" id="pm" aria-label="Previous month">‹</button><b id="cm"></b><button class="btn g s" id="nm" aria-label="Next month">›</button></div><div class="cal" id="cal"></div></section>
+<section class="view" id="v-bookings"><h2>Bookings</h2><div class="tool" style="margin-bottom:12px"><input id="q" placeholder="Find by name or reference code" aria-label="Search bookings"><select id="bf" aria-label="Status"><option value="">All statuses</option><option>pending</option><option>confirmed</option><option>returned</option><option>cancelled</option></select></div><div class="list" id="bks"></div></section>
+<section class="view" id="v-login"><h2>Welcome</h2><div id="lg"></div></section>
+<section class="view" id="v-dashboard"><h2>Dashboard</h2><div id="dash"></div></section>
+<footer id="foot"></footer>
+</div>
+
+<dialog id="dlg"><div class="dl"><h2 id="dt"></h2><div class="note" id="dr" style="margin:0"></div>
+<div class="two"><label>Quantity<select id="qty"></select></label><label>Phone<input id="ph" type="tel" autocomplete="tel"></label></div>
+<label>Full name<input id="nm2" autocomplete="name"></label><label>Email (optional)<input id="em" type="email" autocomplete="email"></label>
+<label>Notes (optional)<input id="nt" placeholder="Pick-up time, sizes, questions"></label><div id="xt"></div><label>Promo code (optional)<input id="pc" autocomplete="off"></label>
+<div class="tot" id="tot"></div><p class="err" id="er" role="alert"></p>
+<div class="ft"><button class="btn g" id="x1">Cancel</button><button class="btn" id="go">Confirm booking</button></div></div></dialog>
+
+<dialog id="ok"><div class="dl"><h2>Booking received</h2><div id="okb"></div><div class="ft"><button class="btn g" id="cp">Copy details</button><button class="btn" id="x2">Done</button></div></div></dialog>
+
+<dialog id="set"><div class="dl"><h2>Settings</h2><div id="lock"></div><div id="sb"></div><div class="ft"><button class="btn" id="x3">Close</button></div></div></dialog>
+<dialog id="auth"><div class="dl"><h2 id="at">Log in</h2>
+<div class="st" id="atabs"><button class="tab" data-m="login">Log in</button><button class="tab" data-m="signup">Sign up</button></div>
+<p class="note" id="am" style="margin:0"></p>
+<label id="anl">Full name<input id="an" autocomplete="name"></label>
+<label>Email<input id="ae" type="email" autocomplete="email"></label><label id="apl">Mobile number<input id="aph" type="tel" autocomplete="tel" placeholder="0917 000 0000"></label>
+<label>Password<input id="ap" type="password" autocomplete="current-password"></label>
+<label id="acl">Confirm password<input id="ac2" type="password" autocomplete="new-password"></label>
+<button class="btn g" id="gg" type="button">Continue with Google (Gmail)</button><p class="err" id="aer" role="alert"></p>
+<div class="ft"><button class="btn g" id="ax">Cancel</button><button class="btn" id="ago">Log in</button></div></div></dialog>
+<dialog id="rvd"><div class="dl"><h2>Leave a review</h2><label>Rating<select id="rs"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select></label><label>Comment<input id="rt" maxlength="200" placeholder="How was it?"></label><div class="ft"><button class="btn g" id="rx">Cancel</button><button class="btn" id="rgo">Submit</button></div></div></dialog>
+<dialog id="rcd"><div class="dl"><h2>Payment receipt</h2><div id="rcb"></div><div class="ft"><button class="btn g" id="rcc">Copy receipt</button><button class="btn" id="rcx">Close</button></div></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var KEY="rental-suite-v2",$=function(s){return document.querySelector(s)};
+var COL=["color-mix(in srgb,var(--ac) 16%,var(--sf))","color-mix(in srgb,var(--ac) 28%,var(--sf))","color-mix(in srgb,var(--ac) 10%,var(--sf))","color-mix(in srgb,var(--ac) 22%,var(--sf))","color-mix(in srgb,var(--ac) 34%,var(--sf))","color-mix(in srgb,var(--ac) 13%,var(--sf))","color-mix(in srgb,var(--ac) 25%,var(--sf))"];
+var S,cat="All",cur=null,tab="Brand",unlocked=false,cm=0,TXT="";
+function pad(n){return n<10?"0"+n:""+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function ad(s,n){var d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return iso(d)}
+function nd(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5)+1}
+function nice(s){return new Date(s+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function m(n){var v=Math.round(n*100)/100;return S.set.cur+(v%1?v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString())}
+function item(id){return S.items.filter(function(i){return i.id===id})[0]}
+function owner(){return can("all")}
+function save(){if(SH){sync();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove("on")},2600)}
+function defaults(){var t=iso(new Date());return{set:{name:"Gear Lagoon",logo:"🚲",head:"Rent the gear. Skip the shop.",sub:"Pick your dates, see what is free, and book in under a minute.",cur:"₱",accent:"#f5a524",theme:"auto",tax:12,dep:20,maxDays:14,maxQty:5,auto:false,pin:"",contact:"hello@example.com · 0917 000 0000",minNotice:0,promo:"WELCOME10",promoPct:10,closed:"",pay:"Pay the deposit at pick-up by cash or card. Bank and e-wallet details are sent after confirmation.",wa:"",payMethod:"Cash",base:"navy",bgc:"#f3f1ec",preset:"amber",font:"modern",radius:16,density:"cozy",view:"grid",hero:"glow",banner:"",showHow:true,showFaq:true,showRev:true,showCal:true,lookv:3,loyN:3,loyPct:10,faq:"How do I book?|Pick your dates, choose an item and confirm. We reply within a few hours.\nCan I cancel?|Yes, free cancellation before the pick-up date.\nWhat do I need at pick-up?|A valid ID and the deposit."},
+items:[{id:"i1",name:"City bike",cat:"Bikes",price:350,units:6,note:"Upright, 7-speed, basket and lock."},{id:"i2",name:"Mountain bike",cat:"Bikes",price:550,units:4,note:"Front suspension, helmet included."},{id:"i3",name:"Scooter 125cc",cat:"Bikes",price:800,units:5,note:"Automatic, two helmets, license required."},{id:"i4",name:"Double kayak",cat:"Water",price:900,units:3,note:"Two paddles and life vests."},{id:"i5",name:"Paddle board",cat:"Water",price:650,units:4,note:"Inflatable, pump and leash included."},{id:"i6",name:"4-person tent set",cat:"Camp",price:600,units:4,note:"Tent, two sleeping mats, lantern."}],
+rev:[],users:[],session:null,
+extras:[{id:"x1",name:"Damage cover",price:100,per:"day"},{id:"x2",name:"Delivery",price:300,per:"once"},{id:"x3",name:"Extra helmet",price:50,per:"once"}],mine:[],
+bk:[{id:"s1",code:"DEMO1",item:"i4",iname:"Double kayak",qty:2,from:ad(t,1),to:ad(t,3),name:"Sample guest",phone:"—",email:"",notes:"",status:"confirmed",total:5400,dep:1080}]}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S&&S.set&&S.items&&S.bk){var old=S.set.lookv;S.set=Object.assign(defaults().set,S.set);if(old!==3)mig(S.set);S.extras=S.extras||defaults().extras;S.mine=S.mine||[];S.users=S.users||[];S.rev=S.rev||[];S.session=S.session||null;return}}}catch(e){}S=defaults()}
+function free(it,f,t){var n=nd(f,t),w=0;for(var i=0;i<n;i++){var d=ad(f,i),u=0;if(isClosed(d))return 0;AVL().forEach(function(b){if(b.item===it.id&&(b.status==="pending"||b.status==="confirmed")&&b.from<=d&&b.to>=d)u+=b.qty});if(u>w)w=u}return Math.max(0,it.units-w)}
+function rng(){var f=$("#from").value,t=$("#to").value;return f&&t&&t>=f?{f:f,t:t,n:nd(f,t)}:null}
+function brand(){var s=S.set,h=s.accent.replace("#",""),r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+var R=document.documentElement;var BK=BASES[s.base]||null;if(s.base==="custom")BK=cbase(s.bgc);var D=BK&&BK.fixed?!!BK.dark:dk();R.style.setProperty("--ac",D?"color-mix(in srgb,"+s.accent+" 72%,#fff)":s.accent);if(D){r=r*.72+71;g=g*.72+71;b=b*.72+71}R.style.setProperty("--aci",(0.299*r+0.587*g+0.114*b)>150?"#10242e":"#ffffff");
+if(BK){var v=BK[D?"d":"l"];["--bg","--sf","--ink","--mut","--ln"].forEach(function(n,i){R.style.setProperty(n,v[i])});R.style.colorScheme=D?"dark":"light"}else{["--bg","--sf","--ink","--mut","--ln"].forEach(function(n){R.style.removeProperty(n)});R.style.colorScheme=""}["ok","bad","warn"].forEach(function(n,i){if(D)R.style.setProperty("--"+n,["#4ed3a2","#ff8a80","#f0c14b"][i]);else R.style.removeProperty("--"+n)});R.style.setProperty("--r",(+s.radius||0)+"px");var FF={modern:['"Bricolage Grotesque",Figtree,system-ui,sans-serif','Figtree,system-ui,sans-serif'],classic:['Fraunces,Georgia,serif','Figtree,system-ui,sans-serif'],friendly:['Nunito,system-ui,sans-serif','Nunito,system-ui,sans-serif'],sharp:['"Space Grotesk",system-ui,sans-serif','Inter,system-ui,sans-serif']}[s.font]||['"Bricolage Grotesque",Figtree,system-ui,sans-serif','Figtree,system-ui,sans-serif'];R.style.setProperty("--fh",FF[0]);R.style.setProperty("--fb",FF[1]);
+R.classList.toggle("sq",(+s.radius||0)<6);R.classList.toggle("cmp",s.density==="compact");R.classList.toggle("lst",s.view==="list");R.classList.toggle("hb",s.hero==="bold");R.classList.toggle("hp",s.hero==="plain");var an=$("#ann");an.textContent=s.banner||"";an.style.display=s.banner?"":"none";
+if(s.theme==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",s.theme);
+document.title=s.name+" – Booking";$("#logo").textContent=s.logo+" "+s.name;$("#head").textContent=s.head;$("#sub").textContent=s.sub;$("#foot").innerHTML=footHtml(s)}
+function ico(c){c=(c||"").toLowerCase();return/bike|cycl|scoot|car|van/.test(c)?"\ud83d\udeb2":/water|kayak|boat|sup/.test(c)?"\ud83d\udef6":/camp|tent/.test(c)?"\u26fa":"\ud83c\udf92"}
+function stats(){var p=S.items.map(function(i){return i.price});$("#stats").innerHTML='<span>'+S.items.length+' items</span><span>from '+m(p.length?Math.min.apply(null,p):0)+' / day</span><span>'+S.set.dep+'% deposit</span>'}
+var LAST="",VIEWS=["book","calendar","bookings","dashboard","login"];
+function route(){var h=location.hash.slice(1);if(VIEWS.indexOf(h)<0)h="book";if(h==="dashboard"&&!can("dashboard"))h="book";VIEWS.forEach(function(v){$("#v-"+v).classList.toggle("on",v===h);var a=$('#nv a[href="#'+v+'"]');a.classList.toggle("on",v===h);a.setAttribute("aria-current",v===h?"page":"false")});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+function isClosed(d){return(S.set.closed||"").split(/[\s,]+/).indexOf(d)>=0}
+function gl(r,bad){var q=($("#gs").value||"").toLowerCase(),o=$("#gsort").value,L=S.items.filter(function(i){return(cat==="All"||i.cat===cat)&&(!q||(i.name+" "+i.note).toLowerCase().indexOf(q)>=0)&&(!$("#gav").checked||(r&&!bad&&free(i,r.f,r.t)>0))});
+if(o==="a")L.sort(function(a,b){return a.price-b.price});if(o==="d")L.sort(function(a,b){return b.price-a.price});return L}
+function rDash(){var el=$("#dash");if(!owner()){el.innerHTML='<div class="empty">The dashboard is for the owner. <button class="btn s" id="dopen">Log in</button></div>';return}
+var td=iso(new Date()),A=S.bk.filter(function(b){return b.status==="pending"||b.status==="confirmed"}),P=S.bk.filter(function(b){return b.status==="pending"}),C=S.bk.filter(function(b){return b.status==="confirmed"||b.status==="returned"}),
+rev=C.reduce(function(a,b){return a+b.total},0),col=S.bk.filter(function(b){return b.paid&&b.status!=="cancelled"}).reduce(function(a,b){return a+(b.dep||0)},0),out=0,tot=S.items.reduce(function(a,i){return a+i.units},0);
+A.forEach(function(b){if(b.status==="confirmed"&&b.from<=td&&b.to>=td)out+=b.qty});
+function row(b,x){return'<div class="bk"><div><strong>'+b.qty+" × "+esc(b.iname)+'</strong><small>'+nice(b.from)+" to "+nice(b.to)+" · "+esc(b.name)+" · "+esc(b.phone)+(x?" · "+m(b.total):"")+'</small></div>'+(x?'<div class="acts"><button class="btn s" data-a="confirmed" data-id="'+b.id+'">Confirm</button><button class="btn d s" data-a="cancelled" data-id="'+b.id+'">Decline</button></div>':"")+'</div>'}
+function lst(a,x,e){return a.length?'<div class="list">'+a.map(function(b){return row(b,x)}).join("")+'</div>':'<div class="empty">'+e+'</div>'}
+var rv=S.items.map(function(i){return{n:i.name,v:C.filter(function(b){return b.item===i.id}).reduce(function(a,b){return a+b.total},0)}}),mx=Math.max.apply(null,rv.map(function(x){return x.v}).concat([1]));
+el.innerHTML='<div class="kpis"><div class="k"><span>Revenue</span><b>'+m(rev)+'</b></div><div class="k"><span>Pending requests</span><b>'+P.length+'</b></div><div class="k"><span>Units out today</span><b>'+out+" / "+tot+'</b></div><div class="k"><span>Active bookings</span><b>'+A.length+'</b></div><div class="k"><span>Deposits collected</span><b>'+m(col)+'</b></div></div><div class="dg"><div><h3>Needs confirmation</h3>'+lst(P,1,"Nothing waiting.")+'</div><div><h3>Pick-ups today</h3>'+lst(A.filter(function(b){return b.from===td}),0,"None today.")+'<h3 style="margin-top:18px">Returns today</h3>'+lst(A.filter(function(b){return b.to===td}),0,"None today.")+'</div><div><h3>Revenue by item</h3>'+rv.map(function(x){return'<div class="rv"><span>'+esc(x.n)+'</span><div class="mt"><i style="width:'+Math.round(x.v/mx*100)+'%"></i></div><b>'+m(x.v)+'</b></div>'}).join("")+'</div></div>'}
+function picked(q,n){var t=0,l=[];[].forEach.call(document.querySelectorAll("#xt input:checked"),function(c){var x=S.extras.filter(function(e){return e.id===c.getAttribute("data-x")})[0];if(!x)return;t+=x.per==="day"?x.price*n*q:x.price;l.push(x.name)});return{t:t,l:l}}
+function photo(n,f){if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),sc=Math.min(1,420/im.width);c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.items[n].img=c.toDataURL("image/jpeg",.72);save();rSet();all();toast("Photo added")};im.onerror=function(){toast("Could not read that image")};im.src=rd.result};rd.readAsDataURL(f)}
+var U=null,AM="login",ATT=0,LOCK=0,PERMS={guest:["calendar"],customer:["calendar","book","own"],owner:["calendar","book","own","all","settings","dashboard","users","status"]};
+function me(){U=SH?SU:(S.users.filter(function(u){return u.id===S.session})[0]||null)}
+function role(){return U?U.role:"guest"}
+function can(x){return PERMS[role()].indexOf(x)>=0}
+function hasOwner(){return S.users.some(function(u){return u.role==="owner"})}
+function sha(t){if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return Promise.resolve("x"+h)}
+function acct(){me();var h=hasOwner();$("#who").innerHTML=U?esc(U.name)+' <span class="badge '+(U.role==="owner"?"confirmed":"pending")+'">'+U.role+'</span>':(h?"":"No owner account yet");$("#open-set").style.display=can("settings")?"":"none";$("#auth-btn").textContent=U?"Log out":(h?"Log in":"Set up owner");$('#nv a[href="#dashboard"]').style.display=can("dashboard")?"":"none";$("#v-bookings h2").textContent=owner()?"All bookings":"My bookings";$("#auth-btn").style.display=SH?"none":"";$('#nv a[href="#calendar"]').style.display=S.set.showCal===false?"none":"";$("#lt").textContent=SH?"Live":"Local";$("#live").classList.toggle("off",!SH);lgv()}
+function openAuth(mode,msg){AM=mode;var su=mode!=="login";$("#aer").textContent="";$("#am").textContent=msg||"";$("#at").textContent=mode==="setup"?"Create owner account":su?"Create account":"Log in";$("#ago").textContent=su?"Create account":"Log in";$("#anl").style.display=su?"":"none";$("#acl").style.display=su?"":"none";$("#apl").style.display=mode==="signup"?"":"none";$("#gg").style.display=mode==="setup"?"none":"";$("#atabs").style.display=mode==="setup"?"none":"";[].forEach.call($("#atabs").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===mode)});$("#ap").value=$("#ac2").value="";if(!$("#auth").open)$("#auth").showModal();$(su?"#an":"#ae").focus()}
+function fail(){ATT++;if(ATT>=5){LOCK=Date.now()+30000;ATT=0}$("#aer").textContent="Wrong email or password."}
+function logout(){S.session=null;save();all();route();toast("Logged out")}
+function submitAuth(){var em=$("#ae").value.trim().toLowerCase(),pw=$("#ap").value,er=$("#aer");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="Enter a valid email.";return}
+if(pw.length<6){er.textContent="Password must be at least 6 characters.";return}
+if(AM==="login"){if(Date.now()<LOCK){er.textContent="Too many attempts. Wait 30 seconds.";return}
+var u=S.users.filter(function(x){return x.email===em})[0];if(!u){fail();return}
+sha(u.salt+pw).then(function(h){if(h!==u.hash){fail();return}ATT=0;S.session=u.id;save();$("#auth").close();all();route();toast("Welcome back, "+u.name)});return}
+var n=$("#an").value.trim();if(n.length<2){er.textContent="Enter your full name.";return}var ph=$("#aph").value.trim();if(AM==="signup"&&ph.replace(/\D/g,"").length<7){er.textContent="Enter your mobile number.";return}
+if(pw!==$("#ac2").value){er.textContent="Passwords do not match.";return}
+if(S.users.some(function(x){return x.email===em})){er.textContent="That email already has an account.";return}
+if(AM==="setup"&&hasOwner()){er.textContent="An owner already exists.";return}
+var salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+sha(salt+pw).then(function(h){var nu={id:"u"+Date.now(),name:n,email:em,phone:ph,role:AM==="setup"?"owner":"customer",salt:salt,hash:h};S.users.push(nu);S.session=nu.id;save();$("#auth").close();all();route();toast("Account created")})}
+var RVB=null,TPL=[
+{n:"Bikes and outdoor gear",logo:"🚲",head:"Rent the gear. Skip the shop.",items:[["City bike","Bikes",350,6,"Upright, 7-speed, basket and lock."],["Mountain bike","Bikes",550,4,"Front suspension, helmet included."],["Double kayak","Water",900,3,"Two paddles and life vests."],["4-person tent set","Camp",600,4,"Tent, two mats and a lantern."]]},
+{n:"Car and van rental",logo:"🚗",head:"Your ride, your dates.",items:[["Compact car","Cars",2200,4,"5 seats, automatic, air conditioning."],["SUV","Cars",3600,3,"7 seats, diesel, roof rails."],["Van","Vans",4200,2,"12 seats, ideal for groups."],["Motorbike 150cc","Bikes",900,5,"Helmet included."]]},
+{n:"Rooms and stays",logo:"🏡",head:"Book your stay in a minute.",items:[["Studio room","Rooms",2500,3,"Queen bed, kitchenette, wifi."],["Family suite","Rooms",4200,2,"Two bedrooms, sleeps 5."],["Garden cabin","Cabins",3200,2,"Private porch near the trails."],["Dorm bed","Beds",600,10,"Shared room, lockers included."]]},
+{n:"Tools and equipment",logo:"🛠️",head:"Rent the tool, not the toolbox.",items:[["Power drill set","Power tools",250,8,"Cordless, two batteries."],["Pressure washer","Cleaning",600,3,"2000 psi, hose included."],["Ladder 12 ft","Access",200,5,"Aluminum, 150 kg rated."],["Generator 3 kW","Power",1200,2,"Petrol, quiet running."]]},
+{n:"Party and event rentals",logo:"🎉",head:"Everything for your event.",items:[["Folding tables (set of 5)","Furniture",500,10,"6 ft tables."],["Chairs (set of 20)","Furniture",300,15,"Stackable chairs."],["Sound system","Audio",2500,3,"Two speakers, mixer and mics."],["Party tent 6x6","Shelter",3500,3,"Setup help available."]]}];
+function applyTpl(n){var t=TPL[n];S.items=t.items.map(function(x,i){return{id:"i"+Date.now()+i,name:x[0],cat:x[1],price:x[2],units:x[3],note:x[4]}});S.set.logo=t.logo;S.set.head=t.head;cat="All";save();rSet();all();toast("Template applied: "+t.n)}
+function loy(){return!!(U&&S.set.loyN>0&&S.bk.filter(function(b){return b.uid===U.id&&b.status==="returned"}).length>=S.set.loyN)}
+function rate(id){var L=S.rev.filter(function(r){return r.item===id});if(!L.length)return'<div class="lf" style="color:var(--mut)">No reviews yet</div>';var a=L.reduce(function(x,r){return x+r.stars},0)/L.length;return'<div class="lf" style="color:var(--mut)"><span class="star">★</span> '+a.toFixed(1)+' ('+L.length+')</div>'}
+function rvb(b){return U&&b.uid===U.id&&b.status==="returned"&&!S.rev.some(function(r){return r.bk===b.id})?'<button class="btn s" data-rv="'+b.id+'">Leave review</button>':""}
+function paidb(b){if(b.status==="cancelled")return"";return'<span class="badge '+(b.paid?"confirmed":"pending")+'">'+(b.paid?"deposit paid":"deposit due")+'</span>'+(b.receipt?'<button class="btn g s" data-rc="'+b.id+'">Receipt</button>':"")+(owner()?'<button class="btn g s" data-paid="'+b.id+'">'+(b.paid?"Unmark":"Mark paid")+'</button><button class="btn g s" data-msg="'+b.id+'">Copy message</button>':"")}
+function msg(b){return"Hi "+b.name+", your booking "+b.code+" ("+b.qty+" × "+b.iname+", "+nice(b.from)+" to "+nice(b.to)+") is "+b.status+". Total "+m(b.total)+", deposit "+m(b.dep)+". "+S.set.pay+" – "+S.set.name}
+function cpy(t){try{navigator.clipboard.writeText(t).then(function(){toast("Message copied")},function(){toast("Copy not available here")})}catch(e){toast("Copy not available here")}}
+function openRv(id){RVB=id;$("#rt").value="";$("#rvd").showModal()}
+function land(){$("#how").style.display=S.set.showHow===false?"none":"";var T=[["Choose your dates","Pick-up and return days, with live availability."],["Book in a minute","Choose your gear, add extras and confirm. Deposit at pick-up."],["Pick up and go","Show your reference code and collect your order."]];
+$("#steps").innerHTML=T.map(function(x,i){return'<div class="step"><b>'+(i+1)+'</b><h3>'+x[0]+'</h3><p style="color:var(--mut);margin:6px 0 0">'+x[1]+'</p></div>'}).join("");
+var F=String(S.set.faq||"").split("\n").filter(function(l){return l.indexOf("|")>0});$("#faqs").style.display=F.length&&S.set.showFaq!==false?"":"none";
+$("#faql").innerHTML=F.map(function(l){var p=l.split("|");return'<details><summary>'+esc(p[0])+'</summary><p>'+esc(p.slice(1).join("|"))+'</p></details>'}).join("");
+var R=S.rev.slice(-6).reverse();$("#revs").style.display=R.length&&S.set.showRev!==false?"":"none";
+$("#rvl").innerHTML=R.map(function(r){var it=item(r.item);return'<div class="step"><div class="star">'+"★".repeat(r.stars)+'</div><p style="margin:6px 0">'+esc(r.text||"Great experience.")+'</p><small style="color:var(--mut)">'+esc(r.name)+(it?" · "+esc(it.name):"")+'</small></div>'}).join("")}
+var SH=null,SU=null,SNAP={},RSNAP={},CFG="",BKM={},SLT={},UNS={},IMG={},IMS={};
+function AVL(){return SH?Object.keys(SLT).map(function(k){return SLT[k]}):S.bk}
+function slotOf(b){return{item:b.item,qty:b.qty,from:b.from,to:b.to,status:b.status,code:b.code}}
+function rebuild(){S.bk=Object.keys(BKM).map(function(k){return BKM[k]})}
+function cl(o){return JSON.parse(JSON.stringify(o))}
+function cfgJson(){return JSON.stringify({set:S.set,items:S.items.map(function(i){var c=Object.assign({},i);delete c.img;return c}),extras:S.extras})}
+function sync(){if(!SH||!SH.w)return;var d=SH.db;
+S.bk.forEach(function(b){var j=JSON.stringify(b);if(SNAP[b.id]!==j){SNAP[b.id]=j;var u=b.uid||SH.uid;d.doc("bookings/"+u+"/items/"+b.id).set(b).catch(function(){});d.doc("slots/"+b.id).set(slotOf(b)).catch(function(){})}});
+S.rev.forEach(function(r){var j=JSON.stringify(r);if(RSNAP[r.id]!==j){RSNAP[r.id]=j;d.doc("reviews/"+r.id).set(r).catch(function(){})}});
+if(!SH.admin)return;
+Object.keys(SNAP).forEach(function(id){if(!S.bk.some(function(b){return b.id===id})){var u=JSON.parse(SNAP[id]).uid||SH.uid;delete SNAP[id];delete BKM[id];d.doc("bookings/"+u+"/items/"+id).delete().catch(function(){});d.doc("slots/"+id).delete().catch(function(){})}});
+var c=cfgJson();if(c!==CFG){CFG=c;d.doc("shop/config").set(JSON.parse(c)).catch(function(){})}
+S.items.forEach(function(i){if(i.img&&IMS[i.id]!==i.img){IMS[i.id]=i.img;IMG[i.id]=i.img;d.doc("shop/img_"+i.id).set({img:i.img}).catch(function(){})}else if(!i.img&&IMS[i.id]){delete IMS[i.id];delete IMG[i.id];d.doc("shop/img_"+i.id).delete().catch(function(){})}})}
+function commit(b){if(!SH){S.bk.push(b);save();return Promise.resolve(true)}
+if(!SH.w)return Promise.resolve(false);var d=SH.db;
+return d.doc("leases/"+b.item).acquire({holder:SH.uid,ttlMs:8000}).then(function(r){
+if(!r.acquired)return false;if(b.qty>free(item(b.item),b.from,b.to))return false;
+return Promise.all([d.doc("bookings/"+SH.uid).set({uid:SH.uid,name:b.name}),d.doc("bookings/"+SH.uid+"/items/"+b.id).set(b),d.doc("slots/"+b.id).set(slotOf(b))]).then(function(){SNAP[b.id]=JSON.stringify(b);BKM[b.id]=b;rebuild();return true})
+}).catch(function(e){if(e&&e.code==="invalid_argument")SH.w=false;return false})}
+function reqOwner(){var r=rng(),n=$("#nm2").value.trim(),p=$("#ph").value.trim(),q=+$("#qty").value;
+if(n.length<2||p.replace(/\D/g,"").length<7){$("#er").textContent="Enter your name and a phone number.";return}
+var t=sum(),tx="Booking request: "+q+" × "+cur.name+", "+r.f+" to "+r.t+". Name: "+n+", phone: "+p+($("#em").value?", email: "+$("#em").value:"")+". Estimated total "+m(t.tt)+". Please confirm."+($("#nt").value?" Notes: "+$("#nt").value:"");
+var w=String(S.set.wa||"").replace(/\D/g,"");$("#dlg").close();
+if(w){window.open("https://wa.me/"+w+"?text="+encodeURIComponent(tx),"_blank")}else{cpy(tx);toast("Request copied. Send it to the owner: "+S.set.contact)}}
+function onShop(q){var has=false;q.docs.forEach(function(x){if(x.id==="config"){has=true;var c=cl(x.data());var oldv=(c.set||{}).lookv;S.set=Object.assign(defaults().set,c.set||{});if(oldv!==3)mig(S.set);S.items=c.items||[];S.extras=c.extras||[]}else if(x.id.indexOf("img_")===0){var k=x.id.slice(4);IMG[k]=x.data().img;IMS[k]=IMG[k]}});
+Object.keys(IMG).forEach(function(k){if(!q.docs.some(function(x){return x.id==="img_"+k})){delete IMG[k];delete IMS[k]}});
+if(has){S.items.forEach(function(i){if(IMG[i.id])i.img=IMG[i.id]});CFG=cfgJson()}else if(SH.admin){CFG="";sync()}all()}
+function subItems(u){if(UNS[u])return;UNS[u]=1;SH.db.collection("bookings/"+u+"/items").onSnapshot(function(q){q.docChanges().forEach(function(c){var id=c.doc.id;if(c.type==="removed"){delete BKM[id];delete SNAP[id]}else{var v=cl(c.doc.data());BKM[id]=v;SNAP[id]=JSON.stringify(v);if(SH.admin&&c.type==="added"&&Date.now()-(+id.slice(1))<60000)toast("New booking: "+v.code+" · "+v.qty+" × "+v.iname)}});rebuild();all()},function(){})}
+async function initShared(){try{
+if(!window.claude||!claude.use)return;
+var db=await claude.use("db"),us=await claude.use("user");if(!db||!us)return;
+var id=await us.id();if(!id)return;
+var adm=!!(await us.canEdit()),cw=await us.can("data.write"),nm="";try{nm=await us.name()}catch(e){}
+SH={db:db,uid:id,admin:adm,w:adm||cw!==false};SU={id:id,name:nm||"You",email:"",role:adm?"owner":"customer"};
+S.bk=[];S.rev=[];BKM={};
+db.collection("shop").onSnapshot(onShop,function(){});
+db.collection("slots").onSnapshot(function(q){SLT={};q.docs.forEach(function(x){SLT[x.id]=Object.assign({id:x.id},x.data())});all()},function(){});
+db.collection("reviews").onSnapshot(function(q){S.rev=q.docs.map(function(x){var v=cl(x.data());RSNAP[v.id]=JSON.stringify(v);return v});all()},function(){});
+if(adm)db.collection("bookings").onSnapshot(function(q){q.docs.forEach(function(x){subItems(x.id)})},function(){});else if(SH.w)subItems(id);
+all();route()}catch(e){}finally{if(!SH)$("#pv").style.display=""}}
+function lgv(){var el=$("#lg");if(!el)return;lgv1(el);if(U&&U.role==="customer")el.insertAdjacentHTML("beforeend",myData())}function lgv1(el){
+if(SH){var a=SH.admin;el.innerHTML='<div class="steps"><div class="step"><h3>Customers</h3><p style="color:var(--mut)">Browse the services, check live availability and book.'+(SH.w?" You can book instantly.":" Your access is view-only, so booking sends a request to the owner.")+'</p><a class="btn" href="#book" style="display:inline-block;text-decoration:none;margin-top:10px">Continue to booking</a></div><div class="step"><h3>Owner</h3><p style="color:var(--mut)">'+(a?"You are signed in as the owner. Edit services, prices and settings, and manage every booking.":"Owner tools unlock when you open this page signed in to Claude as the owner or an invited editor.")+'</p>'+(a?'<a class="btn" href="#dashboard" style="display:inline-block;text-decoration:none;margin-top:10px">Open dashboard</a>':"")+'</div></div><p class="note">Signed in as '+esc(SU.name)+" ("+(a?"owner":"customer")+")</p>";return}
+el.innerHTML=(U?'<div class="steps"><div class="step"><h3>'+(U.role==="owner"?"Owner account":"Your account")+'</h3><p style="color:var(--mut)">Signed in as '+esc(U.name)+" ("+U.role+").</p></div></div>":'<div class="steps"><div class="step"><h3>Customer</h3><p style="color:var(--mut)">Log in or create an account to book. Your bookings and receipts are saved to your account. Preview mode: accounts are saved only on this device.</p><button class="btn" id="lg-in" style="margin-top:10px">Log in</button> <button class="btn g" id="lg-up" style="margin-top:10px">Create account</button></div><div class="step"><h3>Owner</h3><p style="color:var(--mut)">'+(hasOwner()?"Log in with the owner account to manage everything.":"No owner account yet. Create it to unlock settings and the dashboard.")+'</p><button class="btn g" id="lg-own" style="margin-top:10px">'+(hasOwner()?"Owner log in":"Set up owner")+'</button></div></div>')}
+var PRE=[{k:"amber",n:"Amber",ac:"#f5a524",font:"modern",r:16,hero:"glow",base:"navy"},{k:"ocean",n:"Ocean",ac:"#0e7490",font:"modern",r:16,hero:"glow"},{k:"sunset",n:"Sunset",ac:"#e8590c",font:"friendly",r:20,hero:"bold"},{k:"forest",n:"Forest",ac:"#2f7d4f",font:"classic",r:12,hero:"glow"},{k:"berry",n:"Berry",ac:"#b5179e",font:"friendly",r:22,hero:"bold"},{k:"midnight",n:"Midnight",ac:"#6366f1",font:"sharp",r:10,hero:"plain",theme:"dark",base:"navy"},{k:"mono",n:"Mono",ac:"#111827",font:"sharp",r:4,hero:"plain"}];
+function mig(t){Object.assign(t,{accent:"#f5a524",preset:"amber",base:"navy",font:"modern",radius:16,hero:"glow",lookv:3})}
+function dk(){var t=S.set.theme;return t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
+function opt(a,v){return a.map(function(x){return'<option'+(x===v?" selected":"")+'>'+x+'</option>'}).join("")}
+function applyPre(k){var p=PRE.filter(function(x){return x.k===k})[0];if(!p)return;Object.assign(S.set,{preset:k,accent:p.ac,font:p.font,radius:p.r,hero:p.hero,lookv:3});if(p.theme)S.set.theme=p.theme;else if(S.set.theme==="dark")S.set.theme="auto";if(p.base)S.set.base=p.base;else if(S.set.base==="navy"||S.set.base==="night")S.set.base="stone";save();rSet();all();toast(p.n+" style applied")}
+var BASES={
+stone:{l:["#f3f1ec","#fffefb","#1d2527","#5e6a6d","#ddd8cf"],d:["#151716","#1e2120","#f1f0ec","#a9aaa4","#33372f"]},
+snow:{l:["#ffffff","#f4f6f8","#10242e","#566b75","#e3e8eb"],d:["#0f1214","#171b1e","#eef2f4","#9fb0b8","#272e33"]},
+fog:{l:["#e6ebef","#f8fafb","#13232c","#4f6370","#cfd8de"],d:["#10161b","#18222a","#e9eff3","#9db0bc","#27343d"]},
+mint:{l:["#e8f3ec","#fbfefc","#12261c","#4f6a5b","#cfe2d6"],d:["#0e1712","#16241c","#e8f3ec","#9fb8a9","#26382d"]},
+blush:{l:["#f8ecef","#fffafb","#2a1a1f","#7a5d65","#ecd5db"],d:["#171011","#231819","#f8ecef","#bba2a8","#3a2a2d"]}};
+BASES.night={l:["#0f1115","#181b21","#eef0f3","#9aa3ad","#2a2f37"],dark:true,fixed:true};BASES.night.d=BASES.night.l;
+BASES.navy={l:["#0b1422","#121f33","#e8eef7","#9fb0c8","#22344f"],dark:true,fixed:true};BASES.navy.d=BASES.navy.l;
+var BASE_LIST=[["stone","Stone","#f3f1ec"],["snow","Snow","#ffffff"],["fog","Fog","#e6ebef"],["mint","Mint","#e8f3ec"],["blush","Blush","#f8ecef"],["tinted","Accent tint","#e4eff1"],["night","Night","#0f1115"],["navy","Navy","#0b1422"]];
+function cbase(h){h=/^#[0-9a-f]{6}$/i.test(h||"")?h:"#f3f1ec";var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16),L=0.299*r+0.587*g+0.114*b,a;
+if(L>140){a=[h,"color-mix(in srgb,"+h+" 35%,#fff)","#1d2527","#5e6a6d","color-mix(in srgb,"+h+" 82%,#000)"];return{l:a,d:a,fixed:true}}
+a=[h,"color-mix(in srgb,"+h+" 86%,#fff)","#eef2f5","#a3b0b8","color-mix(in srgb,"+h+" 78%,#fff)"];return{l:a,d:a,dark:true,fixed:true}}
+var RCT="";
+function mkReceipt(b){if(!b.receipt)b.receipt={no:"R-"+b.code,date:iso(new Date()),amount:b.dep,method:S.set.payMethod||"Cash"}}
+function openRc(id){var b=S.bk.filter(function(x){return x.id===id})[0];if(!b||!b.receipt||!(owner()||(U&&b.uid===U.id)))return;var r=b.receipt,R=[["Receipt no.",r.no],["Date",r.date],["Customer",b.name],["Booking",b.code],["Item",b.qty+" × "+b.iname],["Rental dates",nice(b.from)+" to "+nice(b.to)],["Amount paid",m(r.amount)],["Payment method",r.method],["Booking total",m(b.total)],["Balance due at pick-up",m(Math.max(0,b.total-r.amount))]];
+RCT=S.set.name+" – Payment receipt\n"+R.map(function(x){return x[0]+": "+x[1]}).join("\n");
+$("#rcb").innerHTML='<p style="margin:0 0 6px;color:var(--mut)">'+esc(S.set.name)+'</p><div class="tot">'+R.map(function(x,i){return'<div'+(i===6?' style="color:var(--ink);font-weight:700"':"")+'><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'}).join("")+'</div>';$("#rcd").showModal()}
+function myData(){var L=S.bk.filter(function(b){return b.uid===U.id}),P=L.filter(function(b){return b.receipt}),paid=P.reduce(function(a,b){return a+b.receipt.amount},0);
+return'<h3 style="margin:26px 0 10px">My account data</h3><div class="kpis"><div class="k"><span>Name</span><b style="font-size:20px">'+esc(U.name)+'</b></div><div class="k"><span>Mobile</span><b style="font-size:20px">'+esc(U.phone||"not set")+'</b></div><div class="k"><span>Bookings</span><b>'+L.length+'</b></div><div class="k"><span>Paid so far</span><b>'+m(paid)+'</b></div></div><h3 style="margin:10px 0">Payment receipts</h3>'+(P.length?'<div class="list">'+P.map(function(b){return'<div class="bk"><div><strong>'+esc(b.receipt.no)+'</strong><small>'+esc(b.iname)+" · "+nice(b.from)+" to "+nice(b.to)+" · paid "+b.receipt.date+'</small></div><div class="acts"><b>'+m(b.receipt.amount)+'</b><button class="btn g s" data-rc="'+b.id+'">View receipt</button></div></div>'}).join("")+'</div>':'<div class="empty">No receipts yet. Your receipt appears here after the owner records your deposit as paid.</div>')}
+function footHtml(s){var w=String(s.wa||"").replace(/\D/g,"");return'<div class="fgrid"><div><b class="flogo">'+esc(s.logo)+" "+esc(s.name)+'</b><p>'+esc(s.head)+'</p></div><div><h4>Explore</h4><a href="#book">Book gear</a><a href="#calendar">Availability</a><a href="#bookings">My bookings</a><a href="#login">Account</a></div><div><h4>Contact</h4><p>'+esc(s.contact)+'</p>'+(w?'<a href="https://wa.me/'+w+'" target="_blank" rel="noopener">Chat on WhatsApp</a>':"")+'<p>Deposit due at pick-up: '+s.dep+'%</p></div></div><div class="fcopy">© '+new Date().getFullYear()+" "+esc(s.name)+'. All rights reserved.</div>'}
+function cats(){return["All"].concat(S.items.map(function(i){return i.cat}).filter(function(c,i,a){return c&&a.indexOf(c)===i}))}
+function rTabs(){if(cats().indexOf(cat)<0)cat="All";$("#tabs").innerHTML=cats().map(function(c){return'<button class="tab" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("")}
+function rGrid(){var r=rng(),n=$("#rn");var bad=r&&(r.n>S.set.maxDays||r.f<ad(iso(new Date()),S.set.minNotice||0));n.className="note"+(!r||bad?" e":"");
+n.textContent=!r?"Return date must be on or after pick-up.":bad?(r.n>S.set.maxDays?"Maximum rental is "+S.set.maxDays+" days.":"Book at least "+S.set.minNotice+" day(s) ahead."):r.n+(r.n===1?" day":" days")+", "+nice(r.f)+" to "+nice(r.t);
+$("#grid").innerHTML=gl(r,bad).map(function(i,k){var l=r&&!bad?free(i,r.f,r.t):0;
+return'<article class="card"><div class="th" style="background:'+COL[S.items.indexOf(i)%COL.length]+(i.img?";background-image:url("+i.img+");background-size:cover;background-position:center":"")+'">'+(i.img?"":'<span class="ico">'+ico(i.cat)+'</span>')+'<span class="chip">'+esc(i.cat)+'</span></div><div class="cb"><h3>'+esc(i.name)+'</h3>'+rate(i.id)+'<p>'+esc(i.note)+'</p><div class="row"><div class="pr"><b>'+m(i.price)+'</b> <span>/ day'+(r&&!bad?" · "+m(i.price*r.n)+" for "+r.n:"")+'</span><div class="lf'+(l?"":" o")+'">'+(l?(l<=2?"Only "+l+" left":l+" available"):"Unavailable for these dates")+'</div><div class="mt"><i style="width:'+(i.units?Math.round(l/i.units*100):0)+'%"></i></div></div><button class="btn" data-b="'+i.id+'"'+(l?"":" disabled")+'>Book</button></div></div></article>'}).join("")||'<div class="empty">Nothing matches. Adjust the search or filters, or add items in Settings.</div>'}
+function rBk(){var q=($("#q").value||"").toLowerCase(),f=$("#bf").value,o=owner();var L=S.bk.filter(function(b){return(!q||(b.name+" "+b.code).toLowerCase().indexOf(q)>=0)&&(!f||b.status===f)&&(o||(U&&b.uid===U.id))}).sort(function(a,b){return a.from<b.from?-1:1});
+$("#bks").innerHTML=L.length?L.map(function(b){var a=o?'<select data-st="'+b.id+'" aria-label="Status">'+["pending","confirmed","returned","cancelled"].map(function(s){return'<option'+(s===b.status?" selected":"")+'>'+s+'</option>'}).join("")+'</select><button class="btn d s" data-del="'+b.id+'">Delete</button>':((b.status==="pending"||b.status==="confirmed")&&b.from>iso(new Date())?'<button class="btn d s" data-can="'+b.id+'">Cancel booking</button>':"");
+return'<div class="bk"><div><strong>'+b.qty+" × "+esc(b.iname)+'</strong><span class="badge '+b.status+'">'+b.status+'</span><small>'+nice(b.from)+" to "+nice(b.to)+" · "+esc(b.name)+" · "+esc(b.code)+(b.notes?" · "+esc(b.notes):"")+(b.extras&&b.extras.length?" · +"+esc(b.extras.join(", ")):"")+(o?" · "+esc(b.phone):"")+'</small></div><div class="acts"><b>'+m(b.total)+'</b>'+a+rvb(b)+paidb(b)+'</div></div>'}).join(""):'<div class="empty">'+(o?"No bookings found.":(U?"You have no bookings yet.":"Log in to see your bookings."))+'</div>'}
+function rCal(){var sel=$("#ci"),v=sel.value;sel.innerHTML=S.items.map(function(i){return'<option value="'+i.id+'"'+(i.id===v?" selected":"")+'>'+esc(i.name)+'</option>'}).join("");
+var it=item(sel.value),d=new Date();d.setDate(1);d.setMonth(d.getMonth()+cm);$("#cm").textContent=d.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+var h="Sun Mon Tue Wed Thu Fri Sat".split(" ").map(function(x){return'<div class="hd">'+x+'</div>'}).join("");for(var i=0;i<d.getDay();i++)h+='<div class="z"></div>';
+var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),td=iso(new Date());
+for(var k=1;k<=last;k++){var s=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(k),l=it?free(it,s,s):0;h+='<div class="'+(l?"":"f ")+(s<td?"p":"")+'">'+k+'<b>'+l+'</b></div>'}$("#cal").innerHTML=h}
+function all(){me();brand();stats();rTabs();rGrid();rBk();rCal();rDash();acct();land()}
+function sum(){var r=rng();if(!cur||!r)return;var q=+$("#qty").value,base=q*cur.price*r.n,XS=picked(q,r.n),sub0=base+XS.t,pc=($("#pc").value||"").trim().toUpperCase(),ds0=S.set.promo&&pc===String(S.set.promo).toUpperCase()?sub0*S.set.promoPct/100:0,ly=loy()?sub0*S.set.loyPct/100:0,ds=Math.max(ds0,ly),dl=ly>ds0?"Loyalty discount "+S.set.loyPct+"%":"Promo "+esc(pc)+" −"+S.set.promoPct+"%",sub=sub0-ds,tx=sub*S.set.tax/100,tt=sub+tx,dp=tt*S.set.dep/100;
+$("#tot").innerHTML='<div><span>'+q+" × "+m(cur.price)+" × "+r.n+' day(s)</span><span>'+m(base)+'</span></div>'+(XS.t?'<div><span>Extras: '+esc(XS.l.join(", "))+'</span><span>'+m(XS.t)+'</span></div>':"")+(ds?'<div><span>'+dl+'</span><span>−'+m(ds)+'</span></div>':"")+(S.set.tax?'<div><span>Tax '+S.set.tax+'%</span><span>'+m(tx)+'</span></div>':"")+'<div><span>Deposit due at pick-up</span><span>'+m(dp)+'</span></div><div class="big">'+m(tt)+'</div>';return{tt:tt,dp:dp,pc:ds0&&ds0>=ly?pc:"",xl:XS.l}}
+function openB(id){if(!can("book")){openAuth("login","Log in or create an account to book.");return}var r=rng();if(!r||r.n>S.set.maxDays)return;cur=item(id);var l=Math.min(free(cur,r.f,r.t),S.set.maxQty),o="";for(var k=1;k<=l;k++)o+="<option>"+k+"</option>";
+$("#go").textContent=(SH&&!SH.w)?"Send booking request":"Confirm booking";$("#dt").textContent=cur.name;$("#dr").textContent=nice(r.f)+" to "+nice(r.t);$("#qty").innerHTML=o;$("#er").textContent="";$("#xt").innerHTML=S.extras.length?'<strong style="font-size:14px">Add-ons</strong>'+S.extras.map(function(x){return'<label class="c"><input type="checkbox" data-x="'+x.id+'"> '+esc(x.name)+' <span style="color:var(--mut)">+'+m(x.price)+(x.per==="day"?" /day":"")+'</span></label>'}).join(""):"";sum();if(U){$("#nm2").value=U.name;$("#em").value=U.email;$("#ph").value=U.phone||""}$("#dlg").showModal();$("#nm2").focus()}
+function code(){return(S.set.name.replace(/[^A-Za-z]/g,"").substr(0,2)||"BK").toUpperCase()+Math.random().toString(36).substr(2,5).toUpperCase()}
+$("#go").onclick=function(){if(!can("book"))return;if(SH&&!SH.w){reqOwner();return}var r=rng(),n=$("#nm2").value.trim(),p=$("#ph").value.trim(),q=+$("#qty").value;
+if(n.length<2)return $("#er").textContent="Enter your full name.";if(p.replace(/\D/g,"").length<7)return $("#er").textContent="Enter a phone number we can reach.";
+if(!q||q>free(cur,r.f,r.t))return $("#er").textContent="Not enough left for these dates.";var t=sum(),b={id:"b"+Date.now(),code:code(),item:cur.id,iname:cur.name,qty:q,from:r.f,to:r.t,name:n,phone:p,email:$("#em").value.trim(),notes:$("#nt").value.trim(),status:S.set.auto?"confirmed":"pending",total:t.tt,dep:t.dp,promo:t.pc,extras:t.xl,uid:U.id};
+commit(b).then(function(okk){if(!okk){$("#er").textContent="Sorry, those dates were just taken, or your access does not allow booking. Please try other dates.";return}S.mine.push(b.code);$("#dlg").close();all();$("#okb").innerHTML='<p>Reference code: <b style="font-size:22px">'+esc(b.code)+'</b></p><p>'+b.qty+" × "+esc(b.iname)+", "+nice(b.from)+" to "+nice(b.to)+'.<br>Total '+m(b.total)+", deposit at pick-up "+m(b.dep)+'.<br>Status: '+b.status+(b.status==="pending"?" (we will confirm shortly)":"")+'.</p><p class="note">Payment: '+esc(S.set.pay)+' Keep your reference code.</p>';LAST=b.code+" · "+b.qty+" × "+b.iname+" · "+b.from+" to "+b.to+" · total "+m(b.total)+" · deposit "+m(b.dep);$("#ok").showModal();$("#nm2").value=$("#ph").value=$("#em").value=$("#nt").value=$("#pc").value=""})};
+$("#qty").onchange=sum;$("#x1").onclick=function(){$("#dlg").close()};$("#x2").onclick=function(){$("#ok").close()};$("#x3").onclick=function(){$("#set").close()};
+$("#tabs").onclick=function(e){var c=e.target.getAttribute("data-c");if(c){cat=c;rTabs();rGrid()}};
+$("#grid").onclick=function(e){var b=e.target.getAttribute("data-b");if(b)openB(b)};
+$("#q").oninput=rBk;
+$("#bks").onclick=function(e){var T=e.target;if(T.hasAttribute("data-rc")){openRc(T.getAttribute("data-rc"));return}if(T.hasAttribute("data-rv")){openRv(T.getAttribute("data-rv"));return}if(T.hasAttribute("data-paid")&&owner()){S.bk.forEach(function(b){if(b.id===T.getAttribute("data-paid")){b.paid=!b.paid;if(b.paid)mkReceipt(b);else delete b.receipt}});save();all();return}if(T.hasAttribute("data-msg")&&owner()){cpy(msg(S.bk.filter(function(b){return b.id===T.getAttribute("data-msg")})[0]));return}var c=e.target.getAttribute("data-can"),d=e.target.getAttribute("data-del");
+if(c){S.bk.forEach(function(b){if(b.id===c&&(owner()||(U&&b.uid===U.id)))b.status="cancelled"});toast("Booking cancelled")}else if(d&&owner()){S.bk=S.bk.filter(function(b){return b.id!==d});toast("Booking deleted")}else return;save();all()};
+$("#bks").onchange=function(e){var id=e.target.getAttribute("data-st");if(!id||!owner())return;S.bk.forEach(function(b){if(b.id===id)b.status=e.target.value});save();all();toast("Status updated")};
+$("#ci").onchange=rCal;$("#pm").onclick=function(){cm--;rCal()};$("#nm").onclick=function(){cm++;rCal()};
+$("#from").onchange=function(){if($("#to").value<$("#from").value)$("#to").value=$("#from").value;$("#to").min=$("#from").value;rGrid();rCal()};$("#to").onchange=rGrid;
+
+/* settings */
+function field(k,l,t,x){var v=S.set[k];return'<label>'+l+'<input data-k="'+k+'" type="'+(t||"text")+'" value="'+esc(v)+'" '+(x||"")+'></label>'}
+function rSet(){var o=owner();$("#lock").innerHTML="";
+if(!o){$("#sb").innerHTML='<p class="note">Settings are for the owner only. Log in with the owner account.</p>';return}
+var h='<div class="st">'+["Brand","Inventory","Extras","Look","Templates","Rules","Users","Data"].map(function(t){return'<button class="tab" data-t="'+t+'" aria-pressed="'+(t===tab)+'">'+t+'</button>'}).join("")+'</div>';
+if(tab==="Brand")h+='<div class="two">'+field("name","Business name")+field("logo","Logo emoji")+'</div>'+field("head","Headline")+field("sub","Subtext")+field("contact","Contact line")+'<div class="two">'+field("cur","Currency symbol")+'<label>Accent color<input data-k="accent" type="color" value="'+S.set.accent+'"></label><label>Theme<select data-k="theme">'+["auto","light","dark"].map(function(x){return'<option'+(x===S.set.theme?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label></div>';
+if(tab==="Rules")h+='<div class="two">'+field("tax","Tax %","number",'min="0" max="100"')+field("dep","Deposit %","number",'min="0" max="100"')+'</div><div class="two">'+field("maxDays","Max rental days","number",'min="1"')+field("maxQty","Max quantity per booking","number",'min="1"')+'</div><div class="two">'+field("minNotice","Minimum notice (days)","number",'min="0"')+field("promo","Promo code")+field("promoPct","Promo discount %","number",'min="0" max="100"')+'</div>'+field("closed","Closed dates (YYYY-MM-DD, comma separated)")+'<div class="two">'+field("loyN","Loyalty: discount after N completed rentals (0 = off)","number",'min="0"')+field("loyPct","Loyalty discount %","number",'min="0" max="100"')+'</div>'+field("wa","WhatsApp number (digits with country code)")+field("pay","Payment instructions shown to customers")+field("payMethod","Payment method shown on receipts (Cash, GCash, Bank transfer...)")+'<label>FAQ (one per line: question|answer)<textarea data-k="faq">'+esc(S.set.faq)+'</textarea></label>'+'<label class="c"><input type="checkbox" data-k="auto"'+(S.set.auto?" checked":"")+'> Confirm new bookings automatically</label>';
+if(tab==="Inventory"){h+='<div class="ir h"><span>Name</span><span>Category</span><span>Price/day</span><span>Units</span><span></span></div>'+S.items.map(function(i,n){return'<div class="ir"><input data-i="'+n+'" data-f="name" value="'+esc(i.name)+'" aria-label="Name"><input data-i="'+n+'" data-f="cat" value="'+esc(i.cat)+'" aria-label="Category"><input data-i="'+n+'" data-f="price" type="number" min="0" value="'+i.price+'" aria-label="Price"><input data-i="'+n+'" data-f="units" type="number" min="0" value="'+i.units+'" aria-label="Units"><button class="btn d s" data-rm="'+n+'">Remove</button><input data-i="'+n+'" data-f="note" value="'+esc(i.note)+'" placeholder="Description" style="grid-column:1/-1" aria-label="Description"><label class="c" style="grid-column:1/-1;font-size:13px">Photo <input type="file" accept="image/*" data-ph="'+n+'">'+(i.img?'<button class="btn d s" data-rph="'+n+'">Remove photo</button>':"")+'</label></div>'}).join("")+'<button class="btn g" id="addi">Add item</button>'}
+if(tab==="Extras")h+='<p class="note">Optional add-ons customers can tick when booking.</p>'+S.extras.map(function(x,n){return'<div class="ir"><input data-xi="'+n+'" data-xf="name" value="'+esc(x.name)+'" aria-label="Extra name" style="grid-column:span 2"><input data-xi="'+n+'" data-xf="price" type="number" min="0" value="'+x.price+'" aria-label="Price"><select data-xi="'+n+'" data-xf="per" aria-label="Charge"><option value="day"'+(x.per==="day"?" selected":"")+'>per day</option><option value="once"'+(x.per==="once"?" selected":"")+'>one-time</option></select><button class="btn d s" data-xrm="'+n+'">Remove</button></div>'}).join("")+'<button class="btn g" id="addx">Add extra</button>';
+if(tab==="Look")h+='<p class="note">Foundation color: the base of every page and card.</p><div class="sws">'+BASE_LIST.map(function(x){return'<button class="sw'+(S.set.base===x[0]?" on":"")+'" data-base="'+x[0]+'" style="--c:'+x[2]+'"><i></i>'+x[1]+'</button>'}).join("")+'</div><label>Custom foundation color<input type="color" data-k="bgc" value="'+(/^#[0-9a-f]{6}$/i.test(S.set.bgc||"")?S.set.bgc:"#f3f1ec")+'"></label><p class="note">Accent and style</p><div class="sws">'+PRE.map(function(p){return'<button class="sw'+(S.set.preset===p.k?" on":"")+'" data-pre="'+p.k+'" style="--c:'+p.ac+'"><i></i>'+p.n+'</button>'}).join("")+'</div><div class="two"><label>Font style<select data-k="font">'+opt(["modern","classic","friendly","sharp"],S.set.font)+'</select></label><label>Card layout<select data-k="view">'+opt(["grid","list"],S.set.view)+'</select></label></div><div class="two"><label>Density<select data-k="density">'+opt(["cozy","compact"],S.set.density)+'</select></label><label>Header style<select data-k="hero">'+opt(["glow","plain","bold"],S.set.hero)+'</select></label></div><label>Corner roundness<input type="range" min="0" max="28" step="2" data-k="radius" value="'+(+S.set.radius||0)+'"></label>'+field("banner","Announcement banner (leave empty to hide)")+'<label class="c"><input type="checkbox" data-k="showHow"'+(S.set.showHow!==false?" checked":"")+'> Show How it works</label><label class="c"><input type="checkbox" data-k="showRev"'+(S.set.showRev!==false?" checked":"")+'> Show customer reviews</label><label class="c"><input type="checkbox" data-k="showFaq"'+(S.set.showFaq!==false?" checked":"")+'> Show FAQ</label><label class="c"><input type="checkbox" data-k="showCal"'+(S.set.showCal!==false?" checked":"")+'> Show availability calendar</label><p class="note">Accent color and light or dark mode are in the Brand tab.</p>';
+if(tab==="Templates")h+='<p class="note">Start a new business type in one click. This replaces your items, logo and headline. Bookings are kept.</p><div class="list">'+TPL.map(function(t,n){return'<div class="bk"><div><strong>'+t.logo+" "+t.n+'</strong><small>'+t.items.length+' starter items</small></div><button class="btn g s" data-tpl="'+n+'">Use this</button></div>'}).join("")+'</div>';
+if(tab==="Users"&&SH)h+='<p class="note">In shared mode roles come from sharing. Invite people as Editors to make them owners. Contributors can book, and Viewers can see availability and send a booking request.</p>';if(tab==="Users"&&!SH)h+='<p class="note">Owners manage everything. Customers can book and manage their own bookings.</p>'+(S.users.map(function(u){var mm=U&&u.id===U.id;return'<div class="bk" style="margin-bottom:8px"><div><strong>'+esc(u.name)+(mm?" (you)":"")+'</strong><small>'+esc(u.email)+'</small></div><div class="acts"><select data-ur="'+u.id+'" aria-label="Role"'+(mm?" disabled":"")+'><option'+(u.role==="customer"?" selected":"")+'>customer</option><option'+(u.role==="owner"?" selected":"")+'>owner</option></select>'+(mm?"":'<button class="btn d s" data-udel="'+u.id+'">Remove</button>')+'</div></div>'}).join("")||'<div class="empty">No accounts yet.</div>');
+if(tab==="Data")h+='<div class="ft" style="justify-content:flex-start"><button class="btn g s" id="csv">Bookings as CSV</button><button class="btn g s" id="json">Full backup</button><button class="btn g s" id="imp">Import from box</button><button class="btn d s" id="rst">Reset everything</button></div><textarea id="box" aria-label="Data box" placeholder="Export output appears here. Paste a backup here to import."></textarea><p class="note">Copy the text to save it. Data lives in this browser only.</p>';
+$("#sb").innerHTML=h}
+$("#open-set").onclick=function(){if(!can("settings")){toast("Owner access only");return}rSet();$("#set").showModal()};
+$("#set").addEventListener("click",function(e){var t=e.target,g=function(a){return t.getAttribute(a)};if(!can("settings"))return;var bb=t.closest("[data-base]");if(bb){S.set.base=bb.getAttribute("data-base");save();rSet();all();toast("Foundation color changed");return}var pb=t.closest("[data-pre]");if(pb){applyPre(pb.getAttribute("data-pre"));return}if(t.hasAttribute("data-tpl")){if(!t.dataset.sure){t.dataset.sure=1;t.textContent="Press again to replace";return}applyTpl(+g("data-tpl"));return}if(t.hasAttribute("data-udel")){S.users=S.users.filter(function(u){return u.id!==g("data-udel")});save();rSet();return all()}
+if(t.id==="unl"){if($("#pin").value===S.set.pin){unlocked=true;rSet();all()}else $("#pe").textContent="Wrong PIN.";return}
+if(t.id==="lk"){unlocked=false;rSet();all();return}if(t.hasAttribute("data-rph")){delete S.items[+g("data-rph")].img;save();rSet();return all()}if(t.hasAttribute("data-xrm")){S.extras.splice(+g("data-xrm"),1);save();return rSet()}if(t.id==="addx"){S.extras.push({id:"x"+Date.now(),name:"New extra",price:50,per:"once"});save();return rSet()}if(g("data-t")){tab=g("data-t");return rSet()}
+if(g("data-rm")!==null&&t.hasAttribute("data-rm")){S.items.splice(+g("data-rm"),1);save();rSet();return all()}
+if(t.id==="addi"){S.items.push({id:"i"+Date.now(),name:"New item",cat:"General",price:100,units:1,note:""});save();rSet();return all()}
+if(t.id==="csv"){var L=[["code","item","qty","from","to","name","phone","email","status","total"]].concat(S.bk.map(function(b){return[b.code,b.iname,b.qty,b.from,b.to,b.name,b.phone,b.email,b.status,b.total]}));$("#box").value=L.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");$("#box").select()}
+if(t.id==="json"){$("#box").value=JSON.stringify(S);$("#box").select()}
+if(t.id==="imp"){try{var d=JSON.parse($("#box").value);if(!d.set||!d.items||!d.bk)throw 0;S=d;S.mine=S.mine||[];S.users=S.users||[];S.rev=S.rev||[];S.extras=S.extras||[];S.set=Object.assign(defaults().set,S.set);save();rSet();all();toast("Backup imported")}catch(x){toast("That is not a valid backup")}}
+if(t.id==="rst"){if(t.dataset.sure){S=defaults();unlocked=false;save();rSet();all();toast("Reset to defaults")}else{t.dataset.sure=1;t.textContent="Press again to erase all"}}});
+$("#set").addEventListener("change",function(e){var t=e.target,k=t.getAttribute("data-k"),i=t.getAttribute("data-i");if(!can("settings"))return;if(t.hasAttribute("data-ur")){S.users.forEach(function(u){if(u.id===t.getAttribute("data-ur")&&(!U||u.id!==U.id))u.role=t.value});save();rSet();all();toast("Role updated");return}if(t.hasAttribute("data-ph")){photo(+t.getAttribute("data-ph"),t.files[0]);return}if(t.hasAttribute("data-xi")){var X=S.extras[+t.getAttribute("data-xi")],xf=t.getAttribute("data-xf");X[xf]=xf==="price"?Math.max(0,+t.value||0):t.value;save();return}
+if(k){S.set[k]=t.type==="checkbox"?t.checked:t.type==="number"?Math.max(0,+t.value||0):t.value;if(k==="bgc")S.set.base="custom";if(k==="maxDays"||k==="maxQty")S.set[k]=Math.max(1,S.set[k]);save();all()}
+else if(i!==null){var f=t.getAttribute("data-f");S.items[+i][f]=(f==="price"||f==="units")?Math.max(0,+t.value||0):t.value;save();rTabs();rGrid();rCal();rBk()}});
+
+load();var td=iso(new Date());$("#from").min=td;$("#from").value=ad(td,1);$("#to").value=ad(td,3);$("#to").min=$("#from").value;$("#gs").oninput=rGrid;$("#gsort").onchange=rGrid;$("#gav").onchange=rGrid;$("#bf").onchange=rBk;$("#pc").oninput=sum;
+$("#cp").onclick=function(){try{navigator.clipboard.writeText(LAST).then(function(){toast("Copied")},function(){toast("Copy not available here")})}catch(e){toast("Copy not available here")}};
+$("#dash").onclick=function(e){if(e.target.id==="dopen")return openAuth("login");var a=e.target.getAttribute("data-a"),id=e.target.getAttribute("data-id");if(!a||!owner())return;S.bk.forEach(function(b){if(b.id===id)b.status=a});save();all();toast("Booking "+a)};
+$("#auth-btn").onclick=function(){U?logout():openAuth(hasOwner()?"login":"setup")};
+$("#ago").onclick=submitAuth;$("#gg").onclick=function(){toast("Google (Gmail) sign-in switches on when the site is connected to the live backend. It is included in the backend package.")};$("#rcx").onclick=function(){$("#rcd").close()};$("#rcc").onclick=function(){cpy(RCT)};$("#ax").onclick=function(){$("#auth").close()};
+$("#atabs").onclick=function(e){var mm=e.target.getAttribute("data-m");if(mm)openAuth(mm,$("#am").textContent)};
+$("#auth").addEventListener("keydown",function(e){if(e.key==="Enter")submitAuth()});
+$("#rgo").onclick=function(){var b=S.bk.filter(function(x){return x.id===RVB})[0];if(!b||!U||b.uid!==U.id||b.status!=="returned")return;S.rev.push({id:"r"+Date.now(),bk:b.id,item:b.item,uid:U.id,name:U.name,stars:+$("#rs").value,text:$("#rt").value.trim(),date:iso(new Date())});save();$("#rvd").close();all();toast("Thanks for your review")};
+$("#rx").onclick=function(){$("#rvd").close()};
+$("#xt").onchange=sum;$("#lg").onclick=function(e){if(e.target.hasAttribute("data-rc")){openRc(e.target.getAttribute("data-rc"));return}var i=e.target.id;if(i==="lg-in")openAuth("login");else if(i==="lg-up")openAuth("signup");else if(i==="lg-own")openAuth(hasOwner()?"login":"setup")};if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){all()});window.addEventListener("storage",function(e){if(e.key!==KEY||SH||!e.newValue)return;try{var n=JSON.parse(e.newValue);if(n&&n.set&&n.items&&n.bk){var ses=S.session;S=n;S.session=ses;S.set=Object.assign(defaults().set,S.set);all()}}catch(x){}});setInterval(function(){all()},60000);all();route();initShared();
+})();
+</script>
+<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+</body>
+</html>
